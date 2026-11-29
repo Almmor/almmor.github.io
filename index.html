@@ -6,7 +6,8 @@
 <title>Evan Lin · Almmor — Android Modder & AI App Builder</title>
 <meta name="description" content="Evan Lin (林一舟 / Almmor) — LSPosed 模块 / HyperOS 定制 / 桌面工具 / AI 应用开发者">
 <meta name="theme-color" content="#04070d">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" href="img/avatar.png">
+<link rel="apple-touch-icon" href="img/avatar.png">
 <meta property="og:title" content="Evan Lin · Almmor">
 <meta property="og:description" content="Hooking systems, making them feel like magic.">
 <meta property="og:image" content="img/avatar.png">
@@ -22,7 +23,7 @@
 <div class="grain"></div>
 
 <nav class="topnav glass">
-  <a href="index.html" data-nav="home"><span class="n">00</span>首页</a>
+  <a href="index.html" data-nav="home"><span class="n">00</span>主页</a>
   <a href="pages/about.html" data-nav="about"><span class="n">01</span>关于</a>
   <a href="pages/projects.html" data-nav="projects"><span class="n">02</span>项目</a>
   <a href="pages/contact.html" data-nav="contact"><span class="n">03</span>联系</a>
@@ -32,15 +33,24 @@
 <main>
 <header class="home wrap">
   <img class="hero-avatar" src="img/avatar.png" alt="Evan Lin 的 GitHub 头像" title="点我试试 ✨">
-  <p class="kicker">Evan Lin · 林一舟 · Beijing</p>
+  <p class="kicker">Evan Lin · 林一舟 <span class="handle">wy@<b>Almmor</b></span></p>
   <h1 class="mega">
     <span class="glow">Hooking systems,</span>
     <span class="thin" data-typing="making them feel like magic.|一次一个 Hook，改到顺手为止。|有时也花几小时把桌宠做得更可爱。"></span>
   </h1>
-  <p class="lede">
-    我是 <b>Evan Lin（Almmor / 林一舟）</b>。白天写 <b>LSPosed / Magisk 模块</b>给小米 HyperOS 注入液态玻璃，
-    晚上做 <b>PyQt 桌面宠物</b>、<b>AI 余额监控悬浮窗</b>，把小爱音箱变成电脑的语音管家。
+  <p class="intro">
+    我是 <b>Evan Lin（林一舟）</b>，网名 <b>Almmor</b>，base 北京。这里是他的个人网站：
+    在这里你可以看到写给 <span class="hl">HyperOS 的模块</span>、住进桌面的 <span class="hl">鲸鱼娘</span>、
+    以及一堆把 AI 接进日常的小工具。
   </p>
+  <div class="tags">
+    <span class="tag-item"><span class="e">💻</span>写代码</span>
+    <span class="tag-item"><span class="e">🫧</span>液态玻璃</span>
+    <span class="tag-item"><span class="e">🐳</span>桌宠控</span>
+    <span class="tag-item"><span class="e">🌊</span>折腾 HyperOS</span>
+    <span class="tag-item"><span class="e">✨</span>Hook 上瘾</span>
+    <span class="tag-item"><span class="e">🌙</span>夜猫子</span>
+  </div>
   <div class="hero-cta">
     <a class="btn primary" href="pages/projects.html">浏览项目 →</a>
     <a class="btn ghost" href="pages/about.html">关于我</a>
@@ -68,71 +78,154 @@
   </div>
 </div>
 
-<section id="about" class="wrap">
+<section class="wrap">
   <div class="sec-head reveal">
-    <span class="sec-num">01 / ABOUT</span>
-    <h2>把底层能力，做成好用的东西</h2>
+    <span class="sec-num">01 / STACK</span>
+    <h2>技术栈</h2>
     <div class="sec-line"></div>
   </div>
-  <div class="about-grid">
-    <div class="glass about-card reveal">
-      <p>从 <b>LSPosed Hook、Magisk 模块、HyperOS 灵动岛适配</b>，到 <b>PyQt6 桌面宠物、NFC 读卡、多模型 AI 对话平台</b>——我喜欢折腾别人觉得“不可能”的东西。</p>
-      <p>Sometimes I hook into system frameworks.<br>Sometimes I spend hours making a desktop pet cuter.</p>
-      <p style="margin-bottom:0"><a class="btn ghost" href="pages/about.html">了解更多 →</a></p>
-    </div>
-    <div class="glass code-card reveal">
-<span class="c"># evan_lin.py</span><br>
-<span class="k">class</span> EvanLin:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;name = <span class="s">"Evan Lin · 林一舟"</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;location = <span class="s">"Beijing, China"</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;languages = [<span class="s">"Python"</span>, <span class="s">"Java"</span>,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="s">"TypeScript"</span>, <span class="s">"JavaScript"</span>]<br>
-&nbsp;&nbsp;&nbsp;&nbsp;focus = [<span class="s">"LSPosed Hooks"</span>,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="s">"HyperOS Mods"</span>,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="s">"AI-Powered Tools"</span>]<br>
-&nbsp;&nbsp;&nbsp;&nbsp;loves = [<span class="s">"Liquid Glass"</span>,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="s">"Desktop Pets"</span>, <span class="s">"DeepSeek"</span>]
-    </div>
+  <div class="stack reveal">
+    <span class="glass chip"><i></i>Python</span>
+    <span class="glass chip"><i></i>Java</span>
+    <span class="glass chip"><i></i>TypeScript</span>
+    <span class="glass chip"><i></i>JavaScript</span>
+    <span class="glass chip"><i></i>LSPosed / Xposed</span>
+    <span class="glass chip"><i></i>Magisk / KernelSU</span>
+    <span class="glass chip"><i></i>PyQt6</span>
+    <span class="glass chip"><i></i>DeepSeek & LLMs</span>
+    <span class="glass chip"><i></i>MQTT / IoT</span>
   </div>
 </section>
 
-<section id="featured" class="wrap">
+<section class="wrap" style="padding-top:20px">
   <div class="sec-head reveal">
-    <span class="sec-num">02 / FEATURED</span>
-    <h2>精选项目 · 进度一览</h2>
+    <span class="sec-num">02 / PROJECTS</span>
+    <h2>精选项目</h2>
     <div class="sec-line"></div>
+  </div>
+  <p class="sec-sub reveal">把一个想法做成能跑的东西，然后反复打磨到顺手。</p>
+
+  <div class="group-head reveal">
+    <span class="idx">01</span>
+    <h3>Android 定制</h3>
+    <span class="count">3 个</span>
+    <div class="line"></div>
+    <a class="more" href="pages/projects.html">查看全部 →</a>
   </div>
   <div class="proj-grid">
     <a class="glass proj reveal" data-tilt href="https://github.com/Almmor/mipay-liquid-glass" target="_blank" rel="noopener">
+      <div class="cover android"><span>🫧</span></div>
       <div class="head"><span class="tag">LSPosed · Java</span><span class="pill released">已发布</span></div>
       <h3>mipay-liquid-glass</h3>
-      <p>为小米智能卡 / 小米钱包注入 iOS 26 风格液态玻璃材质的 LSPosed 模块，附 Magisk / KernelSU Root 模块。</p>
+      <p>为小米智能卡 / 小米钱包注入 iOS 26 风格液态玻璃材质的 LSPosed 模块。</p>
       <div class="progress"><div class="meta"><span>完成度</span><span class="pct">0%</span></div><div class="track"><div class="fill" data-pct="100"></div></div></div>
       <div class="foot"><span class="lang"><i class="dot" style="background:#b07219"></i>Java</span><span class="arrow">→</span></div>
     </a>
+    <a class="glass proj reveal" data-tilt href="https://github.com/Almmor/Amap_on_Xiaomi_Super_Island" target="_blank" rel="noopener">
+      <div class="cover android"><span>🗺️</span></div>
+      <div class="head"><span class="tag">Magisk · HyperOS</span><span class="pill dev">开发中</span></div>
+      <h3>Amap on Super Island</h3>
+      <p>把高德地图导航深度整合进小米超级岛的 Magisk 模块，实时展示路口与行程信息。</p>
+      <div class="progress"><div class="meta"><span>完成度</span><span class="pct">0%</span></div><div class="track"><div class="fill" data-pct="65"></div></div></div>
+      <div class="foot"><span class="lang"><i class="dot" style="background:#8b5cf6"></i>Magisk</span><span class="arrow">→</span></div>
+    </a>
+  </div>
+
+  <div class="group-head reveal">
+    <span class="idx">02</span>
+    <h3>桌面应用</h3>
+    <span class="count">5 个</span>
+    <div class="line"></div>
+    <a class="more" href="pages/projects.html">查看全部 →</a>
+  </div>
+  <div class="proj-grid">
     <a class="glass proj reveal" data-tilt href="https://github.com/Almmor/BigWhale" target="_blank" rel="noopener">
+      <div class="cover desktop"><span>🐳</span></div>
       <div class="head"><span class="tag">Desktop Pet · Python</span><span class="pill dev">开发中</span></div>
       <h3>BigWhale 🐳</h3>
-      <p>住进你电脑桌面的鲸鱼娘：无边框透明置顶桌面宠物，会散步、会撒娇、会贫嘴，还能陪你聊天、蹭 DeepSeek 额度查余额。</p>
+      <p>住进电脑桌面的鲸鱼娘：无边框透明置顶，会散步、会撒娇、会贫嘴，还能陪你聊天。</p>
       <div class="progress"><div class="meta"><span>完成度</span><span class="pct">0%</span></div><div class="track"><div class="fill" data-pct="78"></div></div></div>
       <div class="foot"><span class="lang"><i class="dot" style="background:#3572A5"></i>Python</span><span class="arrow">→</span></div>
     </a>
     <a class="glass proj reveal" data-tilt href="https://github.com/Almmor/VoxNode" target="_blank" rel="noopener">
+      <div class="cover desktop"><span>🔊</span></div>
       <div class="head"><span class="tag">IoT · Python</span><span class="pill dev">开发中</span></div>
       <h3>VoxNode</h3>
-      <p>把小爱音箱变成你电脑的语音管家：Windows 接入小米生态的 Python 库 + PyQt6 控制软件。</p>
+      <p>把小爱音箱变成电脑的语音管家：截屏、进程监控、WOL 与语音指令一站打通。</p>
       <div class="progress"><div class="meta"><span>完成度</span><span class="pct">0%</span></div><div class="track"><div class="fill" data-pct="70"></div></div></div>
       <div class="foot"><span class="lang"><i class="dot" style="background:#3572A5"></i>Python</span><span class="arrow">→</span></div>
     </a>
-    <a class="glass proj reveal" data-tilt href="https://github.com/Almmor/tracepass" target="_blank" rel="noopener">
-      <div class="head"><span class="tag">NFC · Java</span><span class="pill dev">开发中</span></div>
-      <h3>迹录 TracePass</h3>
-      <p>Android NFC 读卡应用，支持 ISO7816-4、FeliCa 等电子钱包协议，读取卡片余额与交易记录。</p>
-      <div class="progress"><div class="meta"><span>完成度</span><span class="pct">0%</span></div><div class="track"><div class="fill" data-pct="55"></div></div></div>
-      <div class="foot"><span class="lang"><i class="dot" style="background:#b07219"></i>Java</span><span class="arrow">→</span></div>
+  </div>
+
+  <div class="group-head reveal">
+    <span class="idx">03</span>
+    <h3>AI 应用</h3>
+    <span class="count">3 个</span>
+    <div class="line"></div>
+    <a class="more" href="pages/projects.html">查看全部 →</a>
+  </div>
+  <div class="proj-grid">
+    <a class="glass proj reveal" data-tilt href="https://github.com/Almmor/TalkSphere" target="_blank" rel="noopener">
+      <div class="cover ai"><span>🧠</span></div>
+      <div class="head"><span class="tag">AI Platform · HTML</span><span class="pill dev">开发中</span></div>
+      <h3>TalkSphere</h3>
+      <p>多模型 AI 对话平台，支持国内外 10+ 大模型，一站式切换与对话。</p>
+      <div class="progress"><div class="meta"><span>完成度</span><span class="pct">0%</span></div><div class="track"><div class="fill" data-pct="72"></div></div></div>
+      <div class="foot"><span class="lang"><i class="dot" style="background:#e34c26"></i>HTML</span><span class="arrow">→</span></div>
+    </a>
+    <a class="glass proj reveal" data-tilt href="https://github.com/Almmor/floating-sentinel" target="_blank" rel="noopener">
+      <div class="cover ai"><span>🛰️</span></div>
+      <div class="head"><span class="tag">AI Monitor · TypeScript</span><span class="pill maintain">维护中</span></div>
+      <h3>悬浮哨兵 floating-sentinel</h3>
+      <p>多厂商 AI API 余额监控悬浮窗，实时盯紧每一家模型的余额水位。</p>
+      <div class="progress"><div class="meta"><span>完成度</span><span class="pct">0%</span></div><div class="track"><div class="fill" data-pct="85"></div></div></div>
+      <div class="foot"><span class="lang"><i class="dot" style="background:#3178c6"></i>TypeScript</span><span class="arrow">→</span></div>
     </a>
   </div>
-  <p class="reveal" style="margin-top:36px;text-align:center"><a class="btn ghost" href="pages/projects.html">查看全部 14 个项目 →</a></p>
+</section>
+
+<section class="wrap">
+  <div class="sec-head reveal">
+    <span class="sec-num">03 / ACTIVITY</span>
+    <h2>GitHub 动态</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="glass about-card reveal" style="padding:24px 28px">
+      <ul class="activity" data-activity>
+        <li><div class="body empty">正在获取最新动态…</div></li>
+      </ul>
+    </div>
+    <div class="glass about-card reveal" style="padding:26px 28px">
+      <div class="heat-wrap"><div class="heatmap" data-heat></div></div>
+      <div class="heat-legend">
+        <span>过去一年共 <b class="heat-total" data-heat-total>—</b> 次提交</span>
+        <span class="scale">少<i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i>多</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="sec-head reveal">
+    <span class="sec-num">04 / SOCIAL</span>
+    <h2>社交</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="social-grid">
+    <a class="glass social-card reveal" href="https://github.com/Almmor" target="_blank" rel="noopener">
+      <span class="e">🐙</span><div><div class="n">GitHub</div><div class="h">@Almmor</div></div>
+    </a>
+    <a class="glass social-card reveal" href="mailto:almmor@163.com">
+      <span class="e">✉️</span><div><div class="n">邮箱</div><div class="h">almmor@163.com</div></div>
+    </a>
+    <a class="glass social-card reveal" href="https://x.com/LinEvan27" target="_blank" rel="noopener">
+      <span class="e">🐦</span><div><div class="n">Twitter / X</div><div class="h">@LinEvan27</div></div>
+    </a>
+    <a class="glass social-card reveal" href="https://github.com/Almmor/almmor.github.io" target="_blank" rel="noopener">
+      <span class="e">🫧</span><div><div class="n">本站源码</div><div class="h">almmor.github.io</div></div>
+    </a>
+  </div>
 </section>
 
 <section class="quote wrap reveal">
@@ -157,7 +250,7 @@
 </footer>
 
 <nav class="dock glass">
-  <a href="index.html" data-nav="home"><span class="i">🏠</span>首页</a>
+  <a href="index.html" data-nav="home"><span class="i">🏠</span>主页</a>
   <a href="pages/about.html" data-nav="about"><span class="i">👤</span>关于</a>
   <a href="pages/projects.html" data-nav="projects"><span class="i">🧩</span>项目</a>
   <a href="pages/contact.html" data-nav="contact"><span class="i">✉️</span>联系</a>
