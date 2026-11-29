@@ -348,7 +348,7 @@ footer{border-top:1px solid rgba(148,196,220,.12);padding:56px 0 70px}
   body{padding-bottom:76px}
   .about-grid{grid-template-columns:1fr}
   .hero-meta{display:none}
-  .hero-avatar{right:2vw;top:9vh;width:104px;border-radius:28px}
+  .hero-avatar{position:static;display:block;width:88px;margin:0 0 26px;border-radius:24px;animation:none}
   section{padding:70px 0}
   .page-hero{padding:150px 0 20px}
   .stats-row{margin-top:44px;grid-template-columns:repeat(2,1fr)}
