@@ -201,8 +201,10 @@
   const actList = document.querySelector('[data-activity]');
   if (actList) {
     const link = (full) => `<a href="https://github.com/${full}" target="_blank" rel="noopener">${full.split('/')[1]}</a>`;
-    fetch('https://api.github.com/users/Almmor/events/public?per_page=30')
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('http'))))
+    const ac = new AbortController();
+    const acTimer = setTimeout(() => ac.abort(), 5000);
+    fetch('https://api.github.com/users/Almmor/events/public?per_page=30', { signal: ac.signal })
+      .then((r) => { clearTimeout(acTimer); return r.ok ? r.json() : Promise.reject(new Error('http')); })
       .then((events) => {
         const keep = ['PushEvent', 'ReleaseEvent', 'CreateEvent', 'PullRequestEvent', 'WatchEvent'];
         const items = events.filter((e) => keep.includes(e.type)).slice(0, 6);
@@ -235,7 +237,16 @@
         }).join('');
       })
       .catch(() => {
-        actList.innerHTML = '<li><div class="body empty">暂时读不到动态，直接去 <a href="https://github.com/Almmor" target="_blank" rel="noopener">github.com/Almmor</a> 看看吧</div></li>';
+        const fallback = [
+          ['mipay-liquid-glass', '为小米钱包注入液态玻璃的 LSPosed 模块', '🫧'],
+          ['BigWhale', '住进桌面的鲸鱼娘桌宠', '🐳'],
+          ['VoxNode', '让小爱音箱接管你的电脑', '🔊'],
+          ['TalkSphere', '多模型 AI 对话平台', '🧠']
+        ];
+        actList.innerHTML = '<li><div class="body empty">实时动态暂不可用（GitHub API 访问受限），先看看这些仓库：</div></li>' +
+          fallback.map(([r, d, e]) =>
+            `<li><span class="ic">${e}</span><div class="body"><a href="https://github.com/Almmor/${r}" target="_blank" rel="noopener">${r}</a> — ${d}</div></li>`
+          ).join('');
       });
   }
 
