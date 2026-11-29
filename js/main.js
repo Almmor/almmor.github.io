@@ -155,7 +155,7 @@
         document.body.appendChild(b);
         setTimeout(() => b.remove(), 2400);
       }
-      toast('咕噜咕噜～');
+      toast('嗨，我是 Evan ✨');
     });
   }
 
