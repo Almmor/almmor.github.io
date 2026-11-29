@@ -26,17 +26,18 @@
     caret.className = 'caret';
     caret.textContent = '▌';
     typo.textContent = '';
-    typo.appendChild(caret);
 
     if (reduceMotion) {
-      typo.insertBefore(document.createTextNode(phrases[0] || ''), caret);
+      typo.textContent = phrases[0] || '';
     } else {
+      const textNode = document.createTextNode('');
+      typo.appendChild(textNode);
+      typo.appendChild(caret);
       let pi = 0, ci = 0, deleting = false;
       const tick = () => {
         const word = phrases[pi] || '';
         ci += deleting ? -1 : 1;
-        typo.firstChild && typo.removeChild(typo.firstChild);
-        typo.insertBefore(document.createTextNode(word.slice(0, ci)), caret);
+        textNode.nodeValue = word.slice(0, ci);
         let delay = deleting ? 45 : 95;
         if (!deleting && ci === word.length) { deleting = true; delay = 1800; }
         else if (deleting && ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; delay = 320; }
