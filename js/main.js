@@ -189,6 +189,76 @@
     });
   });
 
+  /* ---------- live GitHub activity ---------- */
+  const ago = (d) => {
+    const s = (Date.now() - d.getTime()) / 1000;
+    if (s < 3600) return Math.max(1, Math.floor(s / 60)) + ' 分钟前';
+    if (s < 86400) return Math.floor(s / 3600) + ' 小时前';
+    if (s < 2592000) return Math.floor(s / 86400) + ' 天前';
+    return Math.floor(s / 2592000) + ' 个月前';
+  };
+
+  const actList = document.querySelector('[data-activity]');
+  if (actList) {
+    const link = (full) => `<a href="https://github.com/${full}" target="_blank" rel="noopener">${full.split('/')[1]}</a>`;
+    fetch('https://api.github.com/users/Almmor/events/public?per_page=30')
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('http'))))
+      .then((events) => {
+        const keep = ['PushEvent', 'ReleaseEvent', 'CreateEvent', 'PullRequestEvent', 'WatchEvent'];
+        const items = events.filter((e) => keep.includes(e.type)).slice(0, 6);
+        if (!items.length) throw new Error('empty');
+        actList.innerHTML = items.map((e) => {
+          let ic = '📦', text = '';
+          const p = e.payload || {};
+          if (e.type === 'PushEvent') {
+            ic = '⬆️';
+            const n = (p.commits || []).length || 1;
+            text = `向 ${link(e.repo.name)} 推送了 <b>${n}</b> 个提交`;
+          } else if (e.type === 'ReleaseEvent') {
+            ic = '🚀';
+            text = `${link(e.repo.name)} 发布了新版本 <b>${p.release ? p.release.tag_name : ''}</b>`;
+          } else if (e.type === 'CreateEvent') {
+            ic = '✨';
+            text = p.ref_type === 'repository'
+              ? `开源了新仓库 ${link(e.repo.name)}`
+              : `在 ${link(e.repo.name)} 创建了 ${p.ref_type} <b>${p.ref || ''}</b>`;
+          } else if (e.type === 'PullRequestEvent') {
+            ic = '🔀';
+            const merged = p.pull_request && p.pull_request.merged;
+            const act = merged ? '合并' : (p.action === 'opened' ? '提交' : '更新');
+            text = `向 ${link(e.repo.name)} ${act}了 PR <b>#${p.number}</b>`;
+          } else {
+            ic = '⭐';
+            text = `star 了 ${link(e.repo.name)}`;
+          }
+          return `<li><span class="ic">${ic}</span><div class="body">${text}<div class="time">${ago(new Date(e.created_at))}</div></div></li>`;
+        }).join('');
+      })
+      .catch(() => {
+        actList.innerHTML = '<li><div class="body empty">暂时读不到动态，直接去 <a href="https://github.com/Almmor" target="_blank" rel="noopener">github.com/Almmor</a> 看看吧</div></li>';
+      });
+  }
+
+  /* ---------- contribution heatmap ---------- */
+  const heat = document.querySelector('[data-heat]');
+  if (heat) {
+    fetch('https://github-contributions-api.jogruber.de/v4/Almmor?y=last')
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('http'))))
+      .then((d) => {
+        const list = d.contributions || [];
+        if (!list.length) throw new Error('empty');
+        heat.innerHTML = list.map((c) => {
+          const level = Math.min(4, c.level || 0);
+          return `<i class="l${level}" title="${c.date} · ${c.count} 次提交"></i>`;
+        }).join('');
+        const totalEl = document.querySelector('[data-heat-total]');
+        if (totalEl) totalEl.textContent = list.reduce((s, c) => s + (c.count || 0), 0);
+      })
+      .catch(() => {
+        heat.outerHTML = '<img src="https://ghchart.rshah.org/5eead4/Almmor" alt="GitHub 提交记录" style="width:100%;opacity:.85">';
+      });
+  }
+
   /* ---------- nav active ---------- */
   const page = document.body.dataset.page;
   if (page) {
