@@ -159,35 +159,79 @@
     });
   }
 
-  /* ---------- reaction wall ---------- */
-  const STORE = 'almmor-reactions';
-  const saved = JSON.parse(localStorage.getItem(STORE) || '{}');
-  document.querySelectorAll('.react').forEach((btn) => {
-    const key = btn.dataset.key;
-    const countEl = btn.querySelector('.c');
-    const base = parseInt(btn.dataset.base || '0', 10);
-    let count = base + (saved[key] ? 1 : 0);
-    if (countEl) countEl.textContent = count;
-    if (saved[key]) btn.classList.add('voted');
+  /* ---------- easter eggs ---------- */
+  const GLYPHS = ['🫧', '🐳', '✨', '💫', '🌊', '⭐'];
+  const rand = (a, b) => a + Math.random() * (b - a);
 
-    btn.addEventListener('click', () => {
-      const isVoted = btn.classList.contains('voted');
-      if (isVoted) {
-        count--;
-        btn.classList.remove('voted');
-        delete saved[key];
-        toast('已取消');
-      } else {
-        count++;
-        btn.classList.add('voted', 'bump');
-        saved[key] = true;
-        setTimeout(() => btn.classList.remove('bump'), 500);
-        toast('感谢你的支持 ✨');
-      }
-      if (countEl) countEl.textContent = count;
-      localStorage.setItem(STORE, JSON.stringify(saved));
-    });
+  function emojiRain(count) {
+    for (let i = 0; i < count; i++) {
+      const s = document.createElement('span');
+      s.className = 'egg-drop';
+      s.textContent = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+      s.style.left = rand(2, 96) + 'vw';
+      s.style.fontSize = rand(0.9, 2) + 'rem';
+      s.style.animationDuration = rand(2000, 4200) + 'ms';
+      s.style.animationDelay = rand(0, 900) + 'ms';
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 5400);
+    }
+  }
+
+  function whaleSwim(tip) {
+    const el = document.createElement('div');
+    el.className = 'egg-whale';
+    el.textContent = '🐳';
+    el.style.top = rand(18, 62) + 'vh';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 9500);
+    if (tip) toast(tip);
+  }
+
+  /* ① 科乐美秘技：↑↑↓↓←→←→BA */
+  const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+  let ki = 0;
+  document.addEventListener('keydown', (e) => {
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    ki = k === KONAMI[ki] ? ki + 1 : (k === KONAMI[0] ? 1 : 0);
+    if (ki === KONAMI.length) {
+      ki = 0;
+      emojiRain(40);
+      whaleSwim('彩蛋解锁：液态鲸鱼风暴 🐳');
+    }
   });
+
+  /* ② 键盘输入咒语 */
+  let typed = '';
+  document.addEventListener('keydown', (e) => {
+    if (e.key.length !== 1) return;
+    typed = (typed + e.key.toLowerCase()).slice(-12);
+    if (typed.endsWith('whale')) {
+      typed = '';
+      whaleSwim('嘘——鲸鱼路过 🫧');
+    } else if (typed.endsWith('almmor')) {
+      typed = '';
+      emojiRain(18);
+      toast('隐藏成就：Almmor 的访客 ✨');
+    }
+  });
+
+  /* ③ 连点 Elsewhere 五次 */
+  const secret = document.querySelector('[data-secret]');
+  if (secret) {
+    let taps = 0;
+    secret.addEventListener('click', () => {
+      taps++;
+      if (taps < 5) {
+        toast(`再点 ${5 - taps} 下…`);
+        return;
+      }
+      taps = 0;
+      const panel = secret.closest('.links-panel');
+      if (panel) panel.classList.add('unlocked');
+      emojiRain(14);
+      toast('彩蛋：谢谢你翻到这里 🐳');
+    });
+  }
 
   /* ---------- live GitHub activity ---------- */
   const ago = (d) => {
