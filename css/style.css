@@ -737,6 +737,21 @@ html.vn-mode .marquee-track{animation:none}
 .pixel-cap{font-family:var(--font-mono);font-size:.68rem;color:#a58c99;line-height:1.9}
 .pixel-cap b{color:var(--rose);font-weight:400}
 
+/* 小字号可读性：把浅灰抬到 4.5:1 以上 */
+.avatar-note{color:#8a6b7c}
+.term-bar{color:#7d6472}
+.term-hint,.gacha-out .lbl,.gacha-hint,.chat-bubble .meta,.activity .time,.heat-legend{color:#8a6b7c}
+.gacha-use,.marquee-item,.chat-bubble .d{color:#6f5666}
+.proj .foot{color:#7d6472}
+.chat-bubble .q{color:#5f4453}
+.foot-build{color:#9a7f8d}
+.link-ico{color:#6f5666}
+
+/* 窄桌面：立绘缩小并退到内容层之后，避免遮住终端文字 */
+@media(max-width:1199px){
+  .mascot{width:78px;opacity:.8;z-index:1}
+}
+
 @media(prefers-reduced-motion:reduce){
   *{animation-duration:.01ms !important;transition-duration:.01ms !important}
   .marquee-track{animation:none}
