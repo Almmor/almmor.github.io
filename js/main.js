@@ -249,8 +249,166 @@
       typed = '';
       emojiRain(18);
       toast('隐藏成就：Almmor 的访客 ✨');
+    } else if (typed.endsWith('turing')) {
+      typed = '';
+      vonNeumann();
     }
   });
+
+  /* ④ 冯·诺依曼形态：圆角消失、配色退化成灰白黑，三秒后弹回 */
+  let vnBusy = false;
+  function vonNeumann() {
+    if (vnBusy) return;
+    vnBusy = true;
+    const root = document.documentElement;
+    root.classList.add('vn-mode');
+    const note = document.createElement('div');
+    note.className = 'vn-note';
+    note.textContent = '[ von neumann mode: on ] 限时体验 3 秒';
+    document.body.appendChild(note);
+    setTimeout(() => { note.textContent = '还是这样舒服。'; }, 2600);
+    setTimeout(() => {
+      root.classList.remove('vn-mode');
+      note.remove();
+      vnBusy = false;
+    }, 3400);
+  }
+
+  /* ---------- 会变身的终端 ---------- */
+  const term = document.querySelector('[data-terminal]');
+  if (term) {
+    const out = term.querySelector('[data-term-out]');
+    const SCRAMBLE = '░▒▓<>/\\{}[]$#@%&*+=~^01✦✧';
+    const COMMANDS = {
+      help: [
+        'help      列出所有命令',
+        'whoami    我是谁（一句话版本）',
+        'stack     常用的技术栈',
+        'contact   找到我的方式',
+        'clear     清屏',
+        'tip       在键盘上连续敲 turing 试试'
+      ],
+      whoami: [
+        'Evan Lin · 林一舟 / Almmor',
+        'Android 模块工 · 桌面工具作者 · 把 AI 塞进日常',
+        '自称图灵派：外表软一点，Hook 写稳一点。'
+      ],
+      stack: [
+        'Python / Java / TypeScript / JavaScript',
+        'LSPosed · Magisk / KernelSU · PyQt6',
+        'DeepSeek & LLMs · MQTT / IoT · 一点点 Rust'
+      ],
+      contact: [
+        'github    github.com/Almmor',
+        'mail      almmor@163.com',
+        'x         x.com/LinEvan27',
+        'note      不接急活，只接好玩的东西。'
+      ],
+      'sudo rm -rf 刻板印象': [
+        '正在删除：秃顶、格子衫、黑底绿字终端…',
+        '完成。剩余刻板印象：0 条。',
+        '欢迎来到图灵派。 ✦'
+      ],
+      clear: []
+    };
+
+    let queue = Promise.resolve();
+    function revealLine(text) {
+      const p = document.createElement('p');
+      out.appendChild(p);
+      const cls = text.indexOf('完成') >= 0 || text.indexOf('欢迎') >= 0 ? 'ok'
+        : text.indexOf('note') === 0 ? 'warn' : '';
+      if (cls) p.className = cls;
+      if (reduceMotion) { p.textContent = text; return Promise.resolve(); }
+      return new Promise((resolve) => {
+        const glyphs = Math.max(4, Math.round(text.length * 0.35));
+        let frame = 0;
+        const total = 20;
+        const timer = setInterval(() => {
+          frame++;
+          const done = Math.floor(text.length * (frame / total));
+          let s = text.slice(0, done);
+          for (let i = 0; i < glyphs && done + i < text.length; i++) {
+            s += SCRAMBLE[Math.floor(Math.random() * SCRAMBLE.length)];
+          }
+          p.textContent = s;
+          if (frame >= total) {
+            clearInterval(timer);
+            p.textContent = text;
+            resolve();
+          }
+        }, 26);
+      });
+    }
+
+    function run(cmd) {
+      const key = cmd.trim();
+      if (key === 'clear') { out.innerHTML = ''; return; }
+      const lines = COMMANDS[key];
+      if (!lines) {
+        queue = queue.then(() => revealLine('command not found: ' + key + ' —— 试试 help')).then(() => {
+          out.scrollTop = out.scrollHeight;
+        });
+        return;
+      }
+      queue = queue.then(async () => {
+        for (const line of lines) {
+          await revealLine(line);
+          out.scrollTop = out.scrollHeight;
+        }
+        await revealLine('');
+        out.scrollTop = out.scrollHeight;
+      });
+    }
+
+    term.querySelectorAll('[data-cmd]').forEach((btn) => {
+      btn.addEventListener('click', () => run(btn.dataset.cmd));
+    });
+
+    // 首屏自动跑一次 help
+    setTimeout(() => run('help'), 700);
+  }
+
+  /* ---------- 技术栈扭蛋机 ---------- */
+  const gacha = document.querySelector('[data-gacha]');
+  if (gacha) {
+    const TECH = [
+      ['Python', '桌宠、IoT 网关、脚本胶水 —— 需求一变，改起来最快。'],
+      ['Java', 'LSPosed 模块的宿主语言，Hook 一个方法就能改掉整块 UI。'],
+      ['TypeScript', '悬浮窗与 Web 端，类型写对了，重构才敢下手。'],
+      ['PyQt6', '无边框透明置顶窗口，BigWhale 就住在这里面。'],
+      ['LSPosed / Xposed', '在系统进程里优雅地插一脚，是门手艺。'],
+      ['Magisk / KernelSU', '超级岛、开机脚本、系统级小修改。'],
+      ['MQTT', '让小爱音箱和电脑说上话，消息延迟压到 100ms 内。'],
+      ['DeepSeek / LLM', '接进日常工具，负责那些「说一句就行」的活。'],
+      ['Rust', '偶尔写一点，为了让「其实我也写 Rust」这句话成立。'],
+      ['HTML / CSS', '液态玻璃、毛玻璃、扭蛋机 —— 本站的全部实现。']
+    ];
+    const nameEl = gacha.querySelector('[data-gacha-name]');
+    const useEl = gacha.querySelector('[data-gacha-use]');
+    const outEl = gacha.querySelector('[data-gacha-out]');
+    const btn = gacha.querySelector('[data-gacha-btn]');
+    let rolling = false;
+    btn.addEventListener('click', () => {
+      if (rolling) return;
+      rolling = true;
+      outEl.classList.add('rolling');
+      const spin = setInterval(() => {
+        const t = TECH[Math.floor(Math.random() * TECH.length)];
+        nameEl.textContent = t[0];
+        useEl.textContent = t[1];
+      }, 70);
+      setTimeout(() => {
+        clearInterval(spin);
+        const t = TECH[Math.floor(Math.random() * TECH.length)];
+        nameEl.textContent = t[0];
+        useEl.textContent = t[1];
+        outEl.classList.remove('rolling');
+        rolling = false;
+        btn.textContent = '再扭一次 ✦';
+      }, 760);
+    });
+  }
 
   /* ③ 连点 Elsewhere 五次 */
   const secret = document.querySelector('[data-secret]');
