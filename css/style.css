@@ -10,6 +10,8 @@
   --sky:#38bdf8;
   --deep:#0ea5e9;
   --amber:#fbbf24;
+  --sakura:#f9a8d4;
+  --sakura-soft:#fbcfe8;
   --font-display:'Syne',sans-serif;
   --font-body:'Noto Sans SC',sans-serif;
   --font-mono:'JetBrains Mono',monospace;
@@ -33,9 +35,11 @@ body{
 .blob.b1{width:56vw;height:56vw;left:-18vw;top:-20vw;background:radial-gradient(circle,#0e7490 0%,transparent 65%);animation:drift1 26s ease-in-out infinite alternate}
 .blob.b2{width:44vw;height:44vw;right:-14vw;top:8vh;background:radial-gradient(circle,#1d4ed8 0%,transparent 65%);animation:drift2 32s ease-in-out infinite alternate}
 .blob.b3{width:38vw;height:38vw;left:24vw;bottom:-22vw;background:radial-gradient(circle,#134e4a 0%,transparent 65%);animation:drift3 38s ease-in-out infinite alternate}
+.blob.b4{width:34vw;height:34vw;right:-10vw;bottom:-12vw;background:radial-gradient(circle,rgba(249,168,212,.5) 0%,transparent 62%);animation:drift4 30s ease-in-out infinite alternate}
 @keyframes drift1{to{transform:translate(9vw,12vh) scale(1.15)}}
 @keyframes drift2{to{transform:translate(-10vw,16vh) scale(.9)}}
 @keyframes drift3{to{transform:translate(8vw,-10vh) scale(1.2)}}
+@keyframes drift4{to{transform:translate(-8vw,-14vh) scale(1.18)}}
 .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.5;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E")}
 .grid-lines{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35;
@@ -57,6 +61,13 @@ main{position:relative;z-index:2}
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
   background:linear-gradient(115deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.02) 28%,transparent 46%);
 }
+/* 粉→青双色折光，hover 扫过一次 */
+.glass::after{
+  content:"";position:absolute;top:0;left:-85%;width:55%;height:100%;pointer-events:none;
+  background:linear-gradient(105deg,transparent 0%,rgba(249,168,212,.14) 38%,rgba(255,255,255,.2) 50%,rgba(94,234,212,.14) 62%,transparent 100%);
+  transform:skewX(-18deg);
+}
+.glass:hover::after{left:135%;transition:left .9s cubic-bezier(.16,1,.3,1)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
 
 /* ---------- top nav (desktop) ---------- */
@@ -97,6 +108,7 @@ h2{font-family:var(--font-display);font-weight:700;font-size:clamp(1.7rem,4vw,2.
 /* ---------- home hero ---------- */
 header.home{min-height:100svh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:120px 0 100px}
 .kicker{font-family:var(--font-mono);font-size:.78rem;color:var(--aqua);letter-spacing:.32em;text-transform:uppercase;margin-bottom:22px;display:flex;align-items:center;gap:14px}
+.kicker .cmd{color:var(--sakura)}
 .kicker::before{content:"";width:44px;height:1px;background:linear-gradient(90deg,var(--aqua),transparent)}
 h1.mega{font-family:var(--font-display);font-weight:800;font-size:clamp(2.7rem,9vw,6.4rem);line-height:.98;letter-spacing:-.02em}
 h1.mega .thin{display:block;font-weight:400;font-size:.42em;color:var(--ink-dim);letter-spacing:.14em;margin-top:14px;min-height:1.4em}
@@ -114,7 +126,7 @@ h1.mega .glow{background:linear-gradient(100deg,var(--aqua) 5%,var(--sky) 50%,#a
 .hero-meta{position:absolute;right:28px;bottom:100px;font-family:var(--font-mono);font-size:.7rem;color:var(--ink-dim);text-align:right;line-height:2.1;letter-spacing:.08em}
 .hero-meta span{color:var(--aqua)}
 .hero-avatar{position:absolute;top:14vh;right:4vw;width:clamp(128px,15vw,196px);aspect-ratio:1;border-radius:38px;object-fit:cover;border:1px solid var(--glass-edge);box-shadow:0 20px 60px rgba(2,12,24,.7),0 0 0 6px rgba(94,234,212,.06);animation:swim 9s ease-in-out infinite alternate;user-select:none;cursor:pointer;transition:box-shadow .3s}
-.hero-avatar:hover{box-shadow:0 24px 70px rgba(2,12,24,.8),0 0 0 8px rgba(94,234,212,.14)}
+.hero-avatar:hover{box-shadow:0 24px 70px rgba(2,12,24,.8),0 0 0 8px rgba(249,168,212,.18)}
 @keyframes swim{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-26px) rotate(4deg)}}
 
 /* stats row */
@@ -197,7 +209,7 @@ h1.mega .glow{background:linear-gradient(100deg,var(--aqua) 5%,var(--sky) 50%,#a
 .pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:.64rem;letter-spacing:.1em;padding:4px 11px;border-radius:100px;white-space:nowrap}
 .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
 .pill.released{color:var(--aqua);background:rgba(94,234,212,.1);border:1px solid rgba(94,234,212,.3)}
-.pill.dev{color:var(--sky);background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.3)}
+.pill.dev{color:var(--sakura);background:rgba(249,168,212,.1);border:1px solid rgba(249,168,212,.3)}
 .pill.dev::before{animation:pulse 1.4s ease-in-out infinite}
 .pill.maintain{color:var(--amber);background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.3)}
 @keyframes pulse{50%{opacity:.25}}
@@ -234,6 +246,20 @@ h1.mega .glow{background:linear-gradient(100deg,var(--aqua) 5%,var(--sky) 50%,#a
 .fx-bubble{position:fixed;bottom:-40px;z-index:80;font-size:1.3rem;pointer-events:none;animation:rise 1.8s ease-in forwards}
 @keyframes rise{to{transform:translateY(-70vh) translateX(var(--sway,0)) rotate(20deg);opacity:0}}
 
+/* 樱瓣下落（图灵的祝福） */
+.fx-petal{position:fixed;top:-32px;z-index:80;pointer-events:none;will-change:transform;animation:petal-fall linear forwards}
+@keyframes petal-fall{
+  0%{transform:translate(0,0) rotate(0);opacity:1}
+  50%{transform:translate(var(--sway,40px),50vh) rotate(180deg);opacity:.9}
+  100%{transform:translate(calc(var(--sway,40px) * -0.6),108vh) rotate(400deg);opacity:0}
+}
+
+/* 祝福光圈：屏幕泛起粉色脉冲 */
+.blessing-glow{position:fixed;inset:0;z-index:65;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 50% 44%,rgba(249,168,212,.3) 0%,rgba(249,168,212,.1) 42%,transparent 72%)}
+.blessing-glow.on{animation:bless 2.6s ease forwards}
+@keyframes bless{0%{opacity:0}25%{opacity:1}70%{opacity:.55}100%{opacity:0}}
+
 /* quote */
 .quote{text-align:center;padding:110px 0}
 .quote blockquote{
@@ -255,6 +281,8 @@ footer{border-top:1px solid rgba(148,196,220,.12);padding:56px 0 70px}
 .foot-grid a:hover{color:var(--aqua)}
 .foot-note{font-family:var(--font-mono);font-size:.72rem;color:#4a6274;letter-spacing:.06em}
 .foot-note span{color:var(--aqua)}
+.foot-build{font-family:var(--font-mono);font-size:.62rem;color:#3c5261;letter-spacing:.1em;margin-top:6px}
+.foot-build b{color:var(--sakura);font-weight:400}
 
 /* ---------- xioix-inspired blocks ---------- */
 .handle{font-family:var(--font-mono);font-size:.9rem;color:var(--ink-dim);letter-spacing:.12em;margin-left:10px}
@@ -312,17 +340,18 @@ footer{border-top:1px solid rgba(148,196,220,.12);padding:56px 0 70px}
 .heat-wrap{overflow-x:auto;padding-bottom:8px}
 .heatmap{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,11px);gap:3px;width:max-content}
 .heatmap i{width:11px;height:11px;border-radius:3px;background:rgba(148,196,220,.09);display:block}
+/* 热力图：硬数据穿软色，aqua→pink 密度档位 */
 .heatmap i.l1{background:rgba(94,234,212,.28)}
-.heatmap i.l2{background:rgba(94,234,212,.5)}
-.heatmap i.l3{background:rgba(94,234,212,.74)}
-.heatmap i.l4{background:var(--aqua);box-shadow:0 0 7px rgba(94,234,212,.6)}
+.heatmap i.l2{background:rgba(125,211,252,.55)}
+.heatmap i.l3{background:rgba(249,168,212,.68)}
+.heatmap i.l4{background:var(--sakura);box-shadow:0 0 7px rgba(249,168,212,.6)}
 .heat-legend{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px;font-family:var(--font-mono);font-size:.7rem;color:#5b7484;flex-wrap:wrap}
 .heat-legend .scale{display:flex;align-items:center;gap:4px}
 .heat-legend .scale i{width:11px;height:11px;border-radius:3px;display:block;background:rgba(148,196,220,.09)}
 .heat-legend .scale i.l1{background:rgba(94,234,212,.28)}
-.heat-legend .scale i.l2{background:rgba(94,234,212,.5)}
-.heat-legend .scale i.l3{background:rgba(94,234,212,.74)}
-.heat-legend .scale i.l4{background:var(--aqua)}
+.heat-legend .scale i.l2{background:rgba(125,211,252,.55)}
+.heat-legend .scale i.l3{background:rgba(249,168,212,.68)}
+.heat-legend .scale i.l4{background:var(--sakura)}
 .heat-total{color:var(--aqua)}
 
 /* social */

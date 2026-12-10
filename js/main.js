@@ -141,9 +141,10 @@
   /* ---------- avatar bubbles ---------- */
   const whale = document.querySelector('.hero-avatar');
   if (whale) {
+    let blessings = 0;
     whale.addEventListener('click', (ev) => {
       const r = whale.getBoundingClientRect();
-      const glyphs = ['✨', '🫧', '💫', '🌊', '⭐'];
+      const glyphs = ['🌸', '🫧', '🎀', '✨', '💫'];
       for (let i = 0; i < 7; i++) {
         const b = document.createElement('span');
         b.className = 'fx-bubble';
@@ -155,12 +156,20 @@
         document.body.appendChild(b);
         setTimeout(() => b.remove(), 2400);
       }
-      toast('嗨，我是 Evan ✨');
+      blessings++;
+      if (blessings >= 5) {
+        blessings = 0;
+        blessingGlow();
+        petalRain(26);
+        toast('图灵的祝福已授予 🎀');
+      } else {
+        toast('嗨，我是 Evan ✨');
+      }
     });
   }
 
   /* ---------- easter eggs ---------- */
-  const GLYPHS = ['🫧', '🐳', '✨', '💫', '🌊', '⭐'];
+  const GLYPHS = ['🌸', '🫧', '✨', '🎀', '💫'];
   const rand = (a, b) => a + Math.random() * (b - a);
 
   function emojiRain(count) {
@@ -185,6 +194,28 @@
     document.body.appendChild(el);
     setTimeout(() => el.remove(), 9500);
     if (tip) toast(tip);
+  }
+
+  function petalRain(count) {
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('span');
+      p.className = 'fx-petal';
+      p.textContent = ['🌸', '🩷', '🫧'][Math.floor(Math.random() * 3)];
+      p.style.left = rand(2, 96) + 'vw';
+      p.style.fontSize = rand(0.8, 1.6) + 'rem';
+      p.style.animationDuration = rand(2800, 5600) + 'ms';
+      p.style.animationDelay = rand(0, 1100) + 'ms';
+      p.style.setProperty('--sway', rand(-90, 130) + 'px');
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 7200);
+    }
+  }
+
+  function blessingGlow() {
+    const g = document.createElement('div');
+    g.className = 'blessing-glow';
+    document.body.appendChild(g);
+    setTimeout(() => g.remove(), 2800);
   }
 
   /* ① 科乐美秘技：↑↑↓↓←→←→BA */
