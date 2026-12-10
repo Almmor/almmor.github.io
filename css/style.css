@@ -389,6 +389,20 @@ footer{border-top:1px solid rgba(249,168,212,.14);padding:56px 0 70px}
 .links-note a{color:var(--sakura);text-decoration:none}
 .links-note a:hover{text-decoration:underline}
 
+/* ---------- mascot 人物自绘 ---------- */
+.mascot{
+  position:fixed;bottom:-4px;z-index:40;width:clamp(100px,13vw,170px);
+  pointer-events:none;user-select:none;opacity:.92;
+  filter:drop-shadow(0 12px 26px rgba(20,4,14,.55));
+  animation:mascot-float 6s ease-in-out infinite alternate;
+}
+.mascot.left{left:4px}
+.mascot.right{right:4px;transform:scaleX(-1)}
+@keyframes mascot-float{to{translate:0 -10px}}
+@media(max-width:860px){
+  .mascot{width:64px;opacity:.9}
+}
+
 /* ---------- responsive ---------- */
 @media(max-width:860px){
   nav.topnav{display:none}

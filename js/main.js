@@ -168,6 +168,12 @@
     });
   }
 
+  /* ---------- mascot 随机站位 ---------- */
+  const mascot = document.querySelector('.mascot');
+  if (mascot) {
+    mascot.classList.add(Math.random() < 0.5 ? 'left' : 'right');
+  }
+
   /* ---------- easter eggs ---------- */
   const GLYPHS = ['🌸', '🫧', '✨', '🎀', '💫'];
   const rand = (a, b) => a + Math.random() * (b - a);
